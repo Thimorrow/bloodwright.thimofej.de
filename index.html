@@ -41,18 +41,19 @@
       <p class="dim"><span class="red">Experimental.</span> Not every Playwright feature works yet.</p>
       <div class="start">
         <div class="tabs" role="tablist" aria-label="Setup">
+          <button role="tab" id="t-terminal" aria-controls="p-terminal">npm</button>
           <button role="tab" id="t-agent" aria-controls="p-agent">Agent</button>
-          <button role="tab" id="t-terminal" aria-controls="p-terminal">Terminal</button>
         </div>
         <div class="stack">
-          <button class="copy" role="tabpanel" id="p-agent" aria-labelledby="t-agent"><code>Set up <b>https://github.com/Thimorrow/bloodwright</b> and read AGENT-PROTOCOL.md.</code><span class="copied" aria-live="polite">copy</span></button>
-          <button class="copy" role="tabpanel" id="p-terminal" aria-labelledby="t-terminal"><code>git clone <b>https://github.com/Thimorrow/bloodwright.git</b>
-cd bloodwright && ./pw install
-./pw test --browser all examples/guest.spec.ts</code><span class="copied" aria-live="polite">copy</span></button>
+          <button class="copy" role="tabpanel" id="p-terminal" aria-labelledby="t-terminal"><code>npm install -D <b>bloodwright</b>
+npx bloodwright install chromium
+npx bloodwright test tests</code><span class="copied" aria-live="polite">copy</span></button>
+          <button class="copy" role="tabpanel" id="p-agent" aria-labelledby="t-agent" hidden><code>Install <b>bloodwright</b> from npm, run npx bloodwright install chromium and set up npx bloodwright mcp chromium as a stdio server.</code><span class="copied" aria-live="polite">copy</span></button>
         </div>
       </div>
       <p class="links">
         <a href="https://github.com/Thimorrow/bloodwright">GitHub <svg><use href="#out"/></svg></a>
+        <a href="https://www.npmjs.com/package/bloodwright">npm <svg><use href="#out"/></svg></a>
         <a href="https://github.com/Thimorrow/bloodwright#quick-start">Requirements <svg><use href="#out"/></svg></a>
         <a href="https://github.com/Thimorrow/bloodwright/blob/main/PORT.md">What works <svg><use href="#out"/></svg></a>
       </p>

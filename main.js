@@ -51,7 +51,7 @@ hero($('.hero')).catch(e => console.error(e))
 
 /* setup */
 {
-  const panels = [$('#p-agent'), $('#p-terminal')]
+  const panels = [...document.querySelectorAll('.start [role=tab]')].map(tab => document.getElementById(tab.getAttribute('aria-controls')))
   tabs($('.start .tabs'), i => panels.forEach((p, j) => { p.hidden = i !== j }))
   for (const p of panels) {
     const label = $('.copied', p)
