@@ -178,6 +178,9 @@ footer .links { margin: 0 0 0 auto; }
   #steps button { grid-template-columns: 1fr 72px 80px; }
   footer .links { margin: 0; }
 }
+@media (max-width: 500px) {
+  .intro .links { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; justify-content: start; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before { transition: none !important; }
