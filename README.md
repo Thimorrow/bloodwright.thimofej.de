@@ -1,6 +1,6 @@
 # bloodwright.thimofej.de
 
-Landingpage für [Bloodwright](https://github.com/Thimorrow/bloodwright). Statische Dateien, kein Build.
+Landingpage für [Bloodwright](https://github.com/Thimorrow/bloodwright). Statische Dateien, kein Build. Jeder Push auf `main` geht über Vercel live.
 
 - `hero.js`: das flüssige Logo (WebGL2)
 - `main.js`: Tabs, Balken, aufgezeichnete Agent-Sitzung, Tropfen aus Testergebnissen
@@ -9,7 +9,8 @@ Landingpage für [Bloodwright](https://github.com/Thimorrow/bloodwright). Statis
 
 ```sh
 python3 -m http.server 8124                      # ansehen
-python3 tools/record.py ~/Projekte/playwright-blood   # Sitzung und Testlauf neu aufnehmen
+# Sitzung und Testlauf neu aufnehmen
+PW_BROWSER_DIR=~/Projekte/playwright-blood/.reference/browsers python3 tools/record.py ~/Projekte/playwright-blood
 node tools/check.mjs                             # Zahlen gegen das öffentliche Repo prüfen
 ```
 
