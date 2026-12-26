@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloodwright: a browser driver written in Blood</title>
+<meta name="description" content="Runs Playwright tests on Chromium, Firefox and WebKit. Tells agents only what changed. Written in Blood. Experimental.">
+<meta name="theme-color" content="#170709">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://bloodwright.thimofej.de/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bloodwright.thimofej.de/">
+<meta property="og:title" content="Bloodwright: a browser driver written in Blood">
+<meta property="og:description" content="Runs Playwright tests on Chromium, Firefox and WebKit. Tells agents only what changed.">
+<meta property="og:image" content="https://bloodwright.thimofej.de/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bloodwright">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/GasoekOne-wordmark.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="defs">
+  <symbol id="drop" viewBox="0 0 24 24"><path d="M2 2 17.6 6.9A8.2 8.2 0 1 1 6.9 17.6Z"/></symbol>
+  <symbol id="out" viewBox="0 0 12 12"><path d="M2.2 9.8 9.5 2.5M4.2 2.2h5.6v5.6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+
+<main>
+  <header class="hero">
+    <canvas id="blood" aria-hidden="true"></canvas>
+    <svg id="writer" class="pointer" aria-hidden="true"><use href="#drop"/></svg>
+    <h1><span>BLOOD</span><span>WRIGHT</span></h1>
+    <div class="intro">
+      <p class="lead">A browser driver written in <a class="pick" href="https://blood-lang.org">Blood</a>.<br>
+        Runs <a class="pick" href="#tests">Playwright tests</a> on <a class="pick" href="#cases">three browsers</a>.<br>
+        Tells agents <a class="pick" href="#agents">only what changed</a>.</p>
+      <p class="dim"><span class="red">Experimental.</span> Not every Playwright feature works yet.</p>
+      <div class="start">
+        <div class="tabs" role="tablist" aria-label="Setup">
+          <button role="tab" id="t-agent" aria-controls="p-agent">Agent</button>
+          <button role="tab" id="t-terminal" aria-controls="p-terminal">Terminal</button>
+        </div>
+        <div class="stack">
+          <button class="copy" role="tabpanel" id="p-agent" aria-labelledby="t-agent"><code>Set up <b>https://github.com/Thimorrow/bloodwright</b> and read AGENT-PROTOCOL.md.</code><span class="copied" aria-live="polite">copy</span></button>
+          <button class="copy" role="tabpanel" id="p-terminal" aria-labelledby="t-terminal"><code>git clone <b>https://github.com/Thimorrow/bloodwright.git</b>
+cd bloodwright && ./pw install
+./pw test --browser all examples/guest.spec.ts</code><span class="copied" aria-live="polite">copy</span></button>
+        </div>
+      </div>
+      <p class="links">
+        <a href="https://github.com/Thimorrow/bloodwright">GitHub <svg><use href="#out"/></svg></a>
+        <a href="https://github.com/Thimorrow/bloodwright#quick-start">Requirements <svg><use href="#out"/></svg></a>
+        <a href="https://github.com/Thimorrow/bloodwright/blob/main/PORT.md">What works <svg><use href="#out"/></svg></a>
+      </p>
+    </div>
+  </header>
+
+  <section id="speed">
+    <div class="rail">
+      <h2>Quick to start</h2>
+      <p id="headline"></p>
+      <p class="links"><a id="source" href="https://github.com/Thimorrow/bloodwright/tree/main/bench">Method and results <svg><use href="#out"/></svg></a></p>
+    </div>
+    <div class="body">
+      <div class="tabs" role="tablist" aria-label="Benchmarks" id="bench-tabs"></div>
+      <div id="bench" class="stack"></div>
+    </div>
+  </section>
+
+  <section id="agents">
+    <div class="rail">
+      <h2>Only what changed</h2>
+      <p>The browser stays open. After each action the agent gets the difference, not the whole page.</p>
+      <p class="links"><a href="https://github.com/Thimorrow/bloodwright/blob/main/AGENT-PROTOCOL.md">Agent protocol <svg><use href="#out"/></svg></a></p>
+    </div>
+    <div class="body">
+      <div class="bar">
+        <div class="tabs" role="tablist" aria-label="Browser" id="session-tabs"></div>
+        <button id="replay" class="text">replay</button>
+      </div>
+      <p class="hint">A recorded session, slowed down. <span>Pick a step.</span></p>
+      <div class="session" role="tabpanel" id="session">
+        <div class="page">
+          <iframe title="Packing list" tabindex="-1" inert></iframe>
+          <svg id="driver" class="pointer" aria-hidden="true"><use href="#drop"/></svg>
+        </div>
+        <ol id="steps"></ol>
+        <div id="wire" class="stack"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tests">
+    <div class="rail">
+      <h2>Keep your tests</h2>
+      <p>The runner answers the Playwright import itself. The file stays as it is.</p>
+    </div>
+    <div class="body">
+<pre class="code"><i>import</i> { test, expect } <i>from</i> <span class="pick">'@playwright/test'</span>;
+
+test(<s>'pack and unpack an item'</s>, <i>async</i> ({ page }) => {
+  <i>const</i> charger = page.getByRole(<s>'checkbox'</s>, { name: <s>'Charger'</s> });
+  <i>await</i> charger.check();
+  <i>await</i> expect(charger).toBeChecked();
+  <i>await</i> expect(page.locator(<s>'output'</s>)).toHaveText(<s>'1 of 2 packed'</s>);
+});</pre>
+      <table id="suite">
+        <thead><tr><th>6 tests, 18 passed</th><th>Chromium</th><th>Firefox</th><th>WebKit</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="dim small">Milliseconds per test. The first one waits for the browser to start.</p>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="rail">
+      <h2>Playwright’s own tests</h2>
+      <p>190 of Playwright’s test files, unedited. Each dot is one test.</p>
+      <p class="links"><a href="https://github.com/Thimorrow/bloodwright/blob/main/evidence/conformance.json">Every result <svg><use href="#out"/></svg></a></p>
+    </div>
+    <div class="body">
+      <div class="tabs" role="tablist" aria-label="Browser" id="case-tabs"></div>
+      <div role="tabpanel" id="case-panel">
+        <canvas id="dots" role="img"></canvas>
+        <div id="case-side">
+          <dl id="case-count"></dl>
+          <p id="case-name" class="dim small" aria-live="polite"></p>
+        </div>
+        <details><summary></summary><ul></ul></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="mark" aria-hidden="true"><use href="#drop"/></svg>
+  <p>By <a href="https://thimofej.de">Thimofej</a>. Independent of Microsoft and Playwright. Apache 2.0.</p>
+  <p class="links"><a href="https://github.com/Thimorrow/bloodwright">GitHub <svg><use href="#out"/></svg></a></p>
+</footer>
+</body>
+</html>
