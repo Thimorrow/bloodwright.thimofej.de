@@ -67,6 +67,7 @@ hero($('.hero')).catch(e => console.error(e))
 
 /* bench */
 {
+  const defaultSource = $('#source').href
   const RED = css('--red'), DEEP = '#8f1c27', LINE = '#6b4443'
   // Same halftone as the wordmark: a red run against the grey one.
   const bar = (canvas, ours, theirs, grow) => {
@@ -108,6 +109,7 @@ hero($('.hero')).catch(e => console.error(e))
   }
   tabs($('#bench-tabs'), i => {
     shown = i
+    $('#source').href = BENCH[i].source || defaultSource
     panels.forEach((p, j) => { p.hidden = i !== j; p.setAttribute('aria-label', BENCH[j].tab) })
     const [stamp, rest] = BENCH[i].headline
     $('#headline').replaceChildren(el('span', { className: 'pick', textContent: stamp }), ' ' + rest)

@@ -1,0 +1,511 @@
+{
+  "date": "2026-12-27",
+  "environment": "Boat, Linux x86_64, 4 vCPUs, Node 25.9.0, Chromium Headless Shell 161.0.8219.4",
+  "method": "Wall time in seconds from CLI launch to exit. Alternating order, fullyParallel, fresh contexts, no retries. Every test passed on its first attempt. Each group uses the median for each runner.",
+  "tests": "6 packing list tests. The 10-test suite adds 2 guest list and 2 file import tests. 100 executions repeat the 10 tests ten times.",
+  "source": "https://github.com/Thimorrow/bloodwright/tree/1350aa0a8512beac9e89f9c34ebd9d794ab933b4",
+  "versions": {
+    "bloodwright": "0.1.2",
+    "playwright": "1.66.1"
+  },
+  "comparison": [
+    {
+      "suite": "small1",
+      "workers": 1,
+      "count": 6,
+      "round": 0,
+      "runs": [
+        {
+          "engine": "bloodwright",
+          "seconds": 1.042473109,
+          "workersUsed": 1
+        },
+        {
+          "engine": "playwright",
+          "seconds": 1.369669626,
+          "workersUsed": 1
+        }
+      ]
+    },
+    {
+      "suite": "mixed2",
+      "workers": 2,
+      "count": 10,
+      "round": 0,
+      "runs": [
+        {
+          "engine": "bloodwright",
+          "seconds": 1.334442514,
+          "workersUsed": 2
+        },
+        {
+          "engine": "playwright",
+          "seconds": 1.588430187,
+          "workersUsed": 2
+        }
+      ]
+    },
+    {
+      "suite": "large2",
+      "workers": 2,
+      "count": 100,
+      "round": 0,
+      "runs": [
+        {
+          "engine": "bloodwright",
+          "seconds": 6.563844708,
+          "workersUsed": 2
+        },
+        {
+          "engine": "playwright",
+          "seconds": 8.131393409,
+          "workersUsed": 2
+        }
+      ]
+    },
+    {
+      "suite": "large4",
+      "workers": 4,
+      "count": 100,
+      "round": 0,
+      "runs": [
+        {
+          "engine": "bloodwright",
+          "seconds": 6.350580699,
+          "workersUsed": 4
+        },
+        {
+          "engine": "playwright",
+          "seconds": 5.972107925,
+          "workersUsed": 4
+        }
+      ]
+    },
+    {
+      "suite": "small1",
+      "workers": 1,
+      "count": 6,
+      "round": 1,
+      "runs": [
+        {
+          "engine": "playwright",
+          "seconds": 1.562182538,
+          "workersUsed": 1
+        },
+        {
+          "engine": "bloodwright",
+          "seconds": 1.100634595,
+          "workersUsed": 1
+        }
+      ]
+    },
+    {
+      "suite": "mixed2",
+      "workers": 2,
+      "count": 10,
+      "round": 1,
+      "runs": [
+        {
+          "engine": "playwright",
+          "seconds": 1.664168863,
+          "workersUsed": 2
+        },
+        {
+          "engine": "bloodwright",
+          "seconds": 1.475058646,
+          "workersUsed": 2
+        }
+      ]
+    },
+    {
+      "suite": "large2",
+      "workers": 2,
+      "count": 100,
+      "round": 1,
+      "runs": [
+        {
+          "engine": "playwright",
+          "seconds": 8.385482824,
+          "workersUsed": 2
+        },
+        {
+          "engine": "bloodwright",
+          "seconds": 7.231407647,
+          "workersUsed": 2
+        }
+      ]
+    },
+    {
+      "suite": "large4",
+      "workers": 4,
+      "count": 100,
+      "round": 1,
+      "runs": [
+        {
+          "engine": "playwright",
+          "seconds": 6.577111641,
+          "workersUsed": 4
+        },
+        {
+          "engine": "bloodwright",
+          "seconds": 5.324930192,
+          "workersUsed": 4
+        }
+      ]
+    },
+    {
+      "suite": "small1",
+      "workers": 1,
+      "count": 6,
+      "round": 2,
+      "runs": [
+        {
+          "engine": "bloodwright",
+          "seconds": 1.205915815,
+          "workersUsed": 1
+        },
+        {
+          "engine": "playwright",
+          "seconds": 1.752227938,
+          "workersUsed": 1
+        }
+      ]
+    },
+    {
+      "suite": "mixed2",
+      "workers": 2,
+      "count": 10,
+      "round": 2,
+      "runs": [
+        {
+          "engine": "bloodwright",
+          "seconds": 1.423283254,
+          "workersUsed": 2
+        },
+        {
+          "engine": "playwright",
+          "seconds": 1.696951495,
+          "workersUsed": 2
+        }
+      ]
+    },
+    {
+      "suite": "large2",
+      "workers": 2,
+      "count": 100,
+      "round": 2,
+      "runs": [
+        {
+          "engine": "bloodwright",
+          "seconds": 7.875736027,
+          "workersUsed": 2
+        },
+        {
+          "engine": "playwright",
+          "seconds": 10.937782796,
+          "workersUsed": 2
+        }
+      ]
+    },
+    {
+      "suite": "large4",
+      "workers": 4,
+      "count": 100,
+      "round": 2,
+      "runs": [
+        {
+          "engine": "bloodwright",
+          "seconds": 6.049602862,
+          "workersUsed": 4
+        },
+        {
+          "engine": "playwright",
+          "seconds": 6.940661191,
+          "workersUsed": 4
+        }
+      ]
+    },
+    {
+      "suite": "small1",
+      "workers": 1,
+      "count": 6,
+      "round": 3,
+      "runs": [
+        {
+          "engine": "playwright",
+          "seconds": 1.873575475,
+          "workersUsed": 1
+        },
+        {
+          "engine": "bloodwright",
+          "seconds": 1.485170721,
+          "workersUsed": 1
+        }
+      ]
+    },
+    {
+      "suite": "mixed2",
+      "workers": 2,
+      "count": 10,
+      "round": 3,
+      "runs": [
+        {
+          "engine": "playwright",
+          "seconds": 2.142323457,
+          "workersUsed": 2
+        },
+        {
+          "engine": "bloodwright",
+          "seconds": 1.781956452,
+          "workersUsed": 2
+        }
+      ]
+    },
+    {
+      "suite": "large2",
+      "workers": 2,
+      "count": 100,
+      "round": 3,
+      "runs": [
+        {
+          "engine": "playwright",
+          "seconds": 10.563333434,
+          "workersUsed": 2
+        },
+        {
+          "engine": "bloodwright",
+          "seconds": 8.344014311,
+          "workersUsed": 2
+        }
+      ]
+    },
+    {
+      "suite": "large4",
+      "workers": 4,
+      "count": 100,
+      "round": 3,
+      "runs": [
+        {
+          "engine": "playwright",
+          "seconds": 7.402653402,
+          "workersUsed": 4
+        },
+        {
+          "engine": "bloodwright",
+          "seconds": 6.095852789,
+          "workersUsed": 4
+        }
+      ]
+    },
+    {
+      "suite": "small1",
+      "workers": 1,
+      "count": 6,
+      "round": 4,
+      "runs": [
+        {
+          "engine": "bloodwright",
+          "seconds": 1.373955714,
+          "workersUsed": 1
+        },
+        {
+          "engine": "playwright",
+          "seconds": 1.882400055,
+          "workersUsed": 1
+        }
+      ]
+    },
+    {
+      "suite": "mixed2",
+      "workers": 2,
+      "count": 10,
+      "round": 4,
+      "runs": [
+        {
+          "engine": "bloodwright",
+          "seconds": 1.881664231,
+          "workersUsed": 2
+        },
+        {
+          "engine": "playwright",
+          "seconds": 2.094385131,
+          "workersUsed": 2
+        }
+      ]
+    },
+    {
+      "suite": "large2",
+      "workers": 2,
+      "count": 100,
+      "round": 4,
+      "runs": [
+        {
+          "engine": "bloodwright",
+          "seconds": 8.749945147,
+          "workersUsed": 2
+        },
+        {
+          "engine": "playwright",
+          "seconds": 10.505711379,
+          "workersUsed": 2
+        }
+      ]
+    },
+    {
+      "suite": "large4",
+      "workers": 4,
+      "count": 100,
+      "round": 4,
+      "runs": [
+        {
+          "engine": "bloodwright",
+          "seconds": 5.930546447,
+          "workersUsed": 4
+        },
+        {
+          "engine": "playwright",
+          "seconds": 6.910240572,
+          "workersUsed": 4
+        }
+      ]
+    },
+    {
+      "suite": "small1",
+      "workers": 1,
+      "count": 6,
+      "round": 5,
+      "runs": [
+        {
+          "engine": "playwright",
+          "seconds": 1.781979631,
+          "workersUsed": 1
+        },
+        {
+          "engine": "bloodwright",
+          "seconds": 1.27085195,
+          "workersUsed": 1
+        }
+      ]
+    },
+    {
+      "suite": "mixed2",
+      "workers": 2,
+      "count": 10,
+      "round": 5,
+      "runs": [
+        {
+          "engine": "playwright",
+          "seconds": 2.013857267,
+          "workersUsed": 2
+        },
+        {
+          "engine": "bloodwright",
+          "seconds": 1.766961698,
+          "workersUsed": 2
+        }
+      ]
+    },
+    {
+      "suite": "large2",
+      "workers": 2,
+      "count": 100,
+      "round": 5,
+      "runs": [
+        {
+          "engine": "playwright",
+          "seconds": 9.150320568,
+          "workersUsed": 2
+        },
+        {
+          "engine": "bloodwright",
+          "seconds": 7.054329655,
+          "workersUsed": 2
+        }
+      ]
+    },
+    {
+      "suite": "large4",
+      "workers": 4,
+      "count": 100,
+      "round": 5,
+      "runs": [
+        {
+          "engine": "playwright",
+          "seconds": 6.429261554,
+          "workersUsed": 4
+        },
+        {
+          "engine": "bloodwright",
+          "seconds": 5.765561,
+          "workersUsed": 4
+        }
+      ]
+    }
+  ],
+  "release": [
+    {
+      "suite": "configured",
+      "count": 100,
+      "round": 0,
+      "runs": [
+        {
+          "engine": "0.1.0",
+          "seconds": 21.902842277
+        },
+        {
+          "engine": "0.1.2",
+          "seconds": 8.259787053
+        }
+      ],
+      "workers": 2
+    },
+    {
+      "suite": "configured",
+      "count": 100,
+      "round": 1,
+      "runs": [
+        {
+          "engine": "0.1.2",
+          "seconds": 7.823081314
+        },
+        {
+          "engine": "0.1.0",
+          "seconds": 20.748007504
+        }
+      ],
+      "workers": 2
+    },
+    {
+      "suite": "configured",
+      "count": 100,
+      "round": 2,
+      "runs": [
+        {
+          "engine": "0.1.0",
+          "seconds": 19.397349587
+        },
+        {
+          "engine": "0.1.2",
+          "seconds": 7.336981319
+        }
+      ],
+      "workers": 2
+    },
+    {
+      "suite": "configured",
+      "count": 100,
+      "round": 3,
+      "runs": [
+        {
+          "engine": "0.1.2",
+          "seconds": 7.359697949
+        },
+        {
+          "engine": "0.1.0",
+          "seconds": 20.72621683
+        }
+      ],
+      "workers": 2
+    }
+  ]
+}

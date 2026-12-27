@@ -4,7 +4,7 @@ Landingpage für [Bloodwright](https://github.com/Thimorrow/bloodwright). Statis
 
 - `hero.js`: das flüssige Logo (WebGL2)
 - `main.js`: Tabs, Balken, aufgezeichnete Agent-Sitzung, Tropfen aus Testergebnissen
-- `bench.js`: Messwerte aus `evidence/` im Bloodwright-Repo
+- `bench.js`: Messwerte aus `boat.json` und `evidence/` im Bloodwright-Repo
 - `data.js`: erzeugt, nicht von Hand ändern
 
 ```sh
@@ -15,3 +15,5 @@ node tools/check.mjs                             # Zahlen gegen das öffentliche
 ```
 
 Schriften: Geist und Gasoek One, beide unter der OFL (Lizenzen in `fonts/`).
+
+Die Chromium-Zeiten in `boat.json` stammen aus zwei getrennten Messreihen vom 27.12.2026. `race.mp4` zeigt den Median des Fortschritts dieser Läufe. Der Browser lädt zunächst nur das Standbild `race.jpg`. Bei Änderungen an den Messwerten auch Video, Standbild und Text im Abschnitt `#race` prüfen.

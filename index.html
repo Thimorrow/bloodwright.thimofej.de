@@ -39,6 +39,7 @@
         Runs <a class="pick" href="#tests">Playwright tests</a> on <a class="pick" href="#cases">three browsers</a>.<br>
         Tells agents <a class="pick" href="#agents">only what changed</a>.</p>
       <p class="dim"><span class="red">Experimental.</span> Not every Playwright feature works yet.</p>
+      <p class="links"><a href="#speed">Benchmarks ↓</a><a href="#race">Watch the race ↓</a></p>
       <div class="start">
         <div class="tabs" role="tablist" aria-label="Setup">
           <button role="tab" id="t-terminal" aria-controls="p-terminal">npm</button>
@@ -51,7 +52,8 @@ npx bloodwright test tests</code><span class="copied" aria-live="polite">copy</s
           <button class="copy" role="tabpanel" id="p-agent" aria-labelledby="t-agent" hidden><code>Install <b>bloodwright</b> from npm, run npx bloodwright install chromium and set up npx bloodwright mcp chromium as a stdio server.</code><span class="copied" aria-live="polite">copy</span></button>
         </div>
       </div>
-      <p class="links">
+      <p class="dim small">macOS, Linux and experimental <a href="https://github.com/Thimorrow/bloodwright/blob/main/RELEASING.md#windows-x64">Windows x64</a> support. Requires Node 25.9.0 or later.</p>
+      <p class="links setup-links">
         <a href="https://github.com/Thimorrow/bloodwright">GitHub <svg><use href="#out"/></svg></a>
         <a href="https://www.npmjs.com/package/bloodwright">npm <svg><use href="#out"/></svg></a>
         <a href="https://github.com/Thimorrow/bloodwright#quick-start">Requirements <svg><use href="#out"/></svg></a>
@@ -62,13 +64,27 @@ npx bloodwright test tests</code><span class="copied" aria-live="polite">copy</s
 
   <section id="speed">
     <div class="rail">
-      <h2>Quick to start</h2>
+      <h2>Benchmarks</h2>
       <p id="headline"></p>
       <p class="links"><a id="source" href="https://github.com/Thimorrow/bloodwright/tree/main/bench">Method and results <svg><use href="#out"/></svg></a></p>
     </div>
     <div class="body">
       <div class="tabs" role="tablist" aria-label="Benchmarks" id="bench-tabs"></div>
       <div id="bench" class="stack"></div>
+    </div>
+  </section>
+
+  <section id="race">
+    <div class="rail">
+      <h2>Since the first release</h2>
+      <p>Bloodwright 0.1.2 ran the same suite <b>2.73× as fast</b> as 0.1.0. With two workers, the median fell from 20.74 s to 7.59 s over four runs per version.</p>
+      <p class="note">The race replays separate measurements. The six-run comparison with Playwright put 0.1.2 at 7.55 s.</p>
+      <p class="links"><a href="https://github.com/Thimorrow/bloodwright/releases/tag/v0.1.2">Release notes <svg><use href="#out"/></svg></a></p>
+    </div>
+    <div class="body">
+      <video controls playsinline preload="none" poster="race.jpg" width="1440" height="1080" aria-label="Animated replay of 100 Chromium test runs with two workers. Motor sounds only." src="race.mp4">
+        <a href="race.mp4">Download the benchmark replay</a>
+      </video>
     </div>
   </section>
 
@@ -98,7 +114,8 @@ npx bloodwright test tests</code><span class="copied" aria-live="polite">copy</s
   <section id="tests">
     <div class="rail">
       <h2>Keep your tests</h2>
-      <p>The runner answers the Playwright import itself. The file stays as it is.</p>
+      <p>Keep your @playwright/test imports. Bloodwright runs files in parallel and reuses browsers by default. Each test gets a fresh browser context.</p>
+      <p class="note">Record video, use a proxy or record and replay network requests with HAR files.</p>
     </div>
     <div class="body">
 <pre class="code"><i>import</i> { test, expect } <i>from</i> <span class="pick">'@playwright/test'</span>;

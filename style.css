@@ -69,8 +69,11 @@ h2 { font-size: 26px; line-height: 1.25; font-weight: 600; letter-spacing: -.01e
 .body > .tabs:first-child, .body > .bar:first-child { margin-top: -7px; }
 
 /* bench */
+#race video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #0b0c10; }
+#race { padding-top: clamp(80px, 9vw, 128px); }
+#bench-tabs { column-gap: clamp(20px, 4vw, 36px); }
 #bench { margin-top: 28px; }
-.rows { align-content: start; display: grid; grid-template-columns: minmax(150px, auto) minmax(120px, 1fr) repeat(3, auto); gap: 0 28px; font-variant-numeric: tabular-nums; }
+.rows { align-content: start; display: grid; grid-template-columns: minmax(150px, auto) minmax(60px, 1fr) repeat(3, auto); gap: 0 clamp(12px, 1.65vw, 22px); font-variant-numeric: tabular-nums; }
 .row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; min-height: 52px; }
 .row.head { color: var(--dim); min-height: 40px; }
 .row > :nth-child(n+3) { text-align: right; white-space: nowrap; }
@@ -154,7 +157,7 @@ footer .links { margin: 0 0 0 auto; }
 @media (max-width: 900px) {
   .session { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 720px) {
+@media (max-width: 760px) {
   body { font-size: 16px; }
   h1 { font-size: 22.4cqw; line-height: .84; }
   h1 span { display: block; }
@@ -179,7 +182,8 @@ footer .links { margin: 0 0 0 auto; }
   footer .links { margin: 0; }
 }
 @media (max-width: 500px) {
-  .intro .links { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; justify-content: start; }
+  #bench-tabs { font-size: 15px; column-gap: 19px; }
+  .intro .setup-links { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; justify-content: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
